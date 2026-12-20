@@ -1,7 +1,7 @@
-import { achievementCatalog, questions } from "./quizData.js?v=20261219-1";
-import { answerQuestion, createInitialState, getResult } from "./quizEngine.js?v=20261219-1";
+import { achievementCatalog, questions } from "./quizData.js?v=20261219-2";
+import { answerQuestion, createInitialState, getResult } from "./quizEngine.js?v=20261219-2";
 
-document.body.dataset.appVersion = "20261219-1";
+document.body.dataset.appVersion = "20261219-2";
 
 const nodes = {
   coverView: document.querySelector("#cover-view"),

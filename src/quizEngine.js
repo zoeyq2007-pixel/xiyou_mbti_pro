@@ -1,4 +1,4 @@
-import { achievementCatalog, questions, scoreKeys, typeProfiles } from "./quizData.js?v=20261219-1";
+import { achievementCatalog, questions, scoreKeys, typeProfiles } from "./quizData.js?v=20261219-2";
 
 export function createInitialState() {
   return {

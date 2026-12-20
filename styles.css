@@ -24,7 +24,7 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   overscroll-behavior-x: none;
-  touch-action: pan-y;
+  touch-action: manipulation;
 }
 
 body {
@@ -33,17 +33,10 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   overscroll-behavior-x: none;
-  touch-action: pan-y;
+  touch-action: manipulation;
   margin: 0;
   font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  background:
-    linear-gradient(180deg, rgba(10, 12, 18, 0.25), rgba(11, 8, 6, 0.94)),
-    url("./assets/westward-hero.png") center top / cover fixed,
-    #15100c;
-  background:
-    linear-gradient(180deg, rgba(10, 12, 18, 0.25), rgba(11, 8, 6, 0.94)),
-    image-set(url("./assets/westward-hero.webp") type("image/webp"), url("./assets/westward-hero.png") type("image/png")) center top / cover fixed,
-    #15100c;
+  background: #15100c;
   color: var(--paper);
 }
 
@@ -54,7 +47,14 @@ body::before {
   content: "";
   background:
     linear-gradient(90deg, rgba(4, 8, 10, 0.78), rgba(4, 8, 10, 0.2) 46%, rgba(4, 8, 10, 0.76)),
-    radial-gradient(circle at 50% 10%, rgba(244, 201, 106, 0.16), transparent 36%);
+    radial-gradient(circle at 50% 10%, rgba(244, 201, 106, 0.16), transparent 36%),
+    linear-gradient(180deg, rgba(10, 12, 18, 0.25), rgba(11, 8, 6, 0.94)),
+    url("./assets/westward-hero.png") center top / cover no-repeat;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 10, 0.78), rgba(4, 8, 10, 0.2) 46%, rgba(4, 8, 10, 0.76)),
+    radial-gradient(circle at 50% 10%, rgba(244, 201, 106, 0.16), transparent 36%),
+    linear-gradient(180deg, rgba(10, 12, 18, 0.25), rgba(11, 8, 6, 0.94)),
+    image-set(url("./assets/westward-hero.webp") type("image/webp"), url("./assets/westward-hero.png") type("image/png")) center top / cover no-repeat;
   pointer-events: none;
 }
 
@@ -178,6 +178,7 @@ body[data-view="cover"] .achievement-panel {
   min-height: 520px;
   position: relative;
   overflow: hidden;
+  overflow: clip;
   padding: clamp(16px, 2.6vw, 30px);
   background:
     linear-gradient(135deg, rgba(255, 242, 210, 0.09), transparent 28%),
@@ -1110,7 +1111,7 @@ blockquote {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior-x: none;
-    touch-action: pan-y;
+    touch-action: manipulation;
     background-position: center top;
   }
 
@@ -1459,5 +1460,377 @@ blockquote {
 @media (max-width: 680px) {
   body[data-view="cover"] .hero-stats {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   多屏幕适配
+   小手机 <360 · 手机 <=680 · 平板 681-1120 · 电脑 >1120 · 大屏 >=1920
+   矮屏（手机横屏）单独处理
+   ========================================================================== */
+
+/* 通用 */
+h1,
+h2 {
+  word-break: keep-all;
+}
+
+.app-shell {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.cover-view {
+  max-width: none;
+}
+
+.cover-view h2,
+h1 {
+  max-width: none;
+}
+
+.dimension-primer small {
+  font-size: 0.78rem;
+}
+
+.dimension-primer {
+  max-width: none;
+}
+
+.dimension-card {
+  min-height: 0;
+}
+
+.story-analysis {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.achievement-panel {
+  min-width: 0;
+}
+
+.achievement-list {
+  grid-auto-rows: max-content;
+  align-content: start;
+}
+
+.hero-stats {
+  width: min(37rem, 100%);
+}
+
+.hero-stats span {
+  white-space: nowrap;
+}
+
+.panel-heading strong {
+  padding: 0 10px;
+  border-radius: 999px;
+}
+
+.latest-achievement > span,
+.latest-achievement > p {
+  display: block;
+  padding: 12px 14px 0;
+}
+
+.badge-card strong,
+.badge-card small,
+.latest-achievement-button strong,
+.detail-copy h2 {
+  overflow: visible;
+  white-space: normal;
+}
+
+.achievement-detail-card {
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+}
+
+/* 电脑：侧栏成就单列显示，跟随滚动 */
+@media (min-width: 1121px) {
+  .dimension-primer {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sim-grid {
+    align-items: start;
+  }
+
+  .achievement-panel {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 24px);
+  }
+
+  body[data-view="cover"] .achievement-panel {
+    display: none;
+  }
+
+  .latest-achievement {
+    flex: 0 0 auto;
+  }
+
+  .achievement-list {
+    grid-template-columns: 1fr;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+/* 平板：成就卡按宽度自动分列 */
+@media (min-width: 681px) and (max-width: 1120px) {
+  .achievement-list {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    max-height: 420px;
+  }
+}
+
+/* 大屏：整体等比放大 */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+
+  .app-shell {
+    width: min(1640px, calc(100% - 64px));
+  }
+
+  .sim-grid {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 23px;
+  }
+
+  .app-shell {
+    width: min(2120px, calc(100% - 96px));
+  }
+
+  .sim-grid {
+    grid-template-columns: minmax(0, 1fr) 520px;
+  }
+
+  .cover-view p,
+  .question-prompt,
+  .result-summary {
+    max-width: 56em;
+  }
+
+  .dimension-card {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .dimension-art {
+    width: 84px;
+  }
+
+  .achievement-detail-card {
+    width: min(1040px, 100%);
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+
+/* 手机竖屏 */
+@media (max-width: 680px) {
+  .app-shell {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .eyebrow,
+  .chapter-kicker,
+  .progress-row,
+  .hero-stats small,
+  .score-delta {
+    font-size: 0.75rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-stats div {
+    padding: 6px;
+    text-align: center;
+  }
+
+  .hero-stats small {
+    letter-spacing: -0.03em;
+  }
+
+  .subtitle,
+  .cover-points span,
+  .question-topline,
+  .dimension-primer small {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .question-prompt,
+  .cover-view p,
+  .result-summary,
+  .story-analysis p,
+  .option-body em,
+  .detail-copy p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .dimension-primer strong,
+  .option-body strong {
+    font-size: 1rem;
+  }
+
+  .dimension-primer em,
+  .option-explain {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .story-analysis {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-start .primary-action {
+    flex: 1 1 200px;
+  }
+
+  .question-nav .secondary-action {
+    min-height: 46px;
+  }
+
+  .result-actions .primary-action {
+    width: 100%;
+  }
+
+  /* 成就改为左右滑动，避免页面过长 */
+  .achievement-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 280px);
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .badge-card {
+    scroll-snap-align: start;
+  }
+
+  .badge-card p {
+    display: -webkit-box;
+    overflow: clip;
+    -webkit-line-clamp: 3;
+  }
+
+  .achievement-popup {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .achievement-detail-card {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+}
+
+/* 小手机 */
+@media (max-width: 359px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-stats div {
+    min-height: 0;
+  }
+}
+
+/* 矮屏，主要是手机横屏 */
+@media (max-height: 500px) and (min-width: 560px) {
+  .app-shell {
+    width: calc(100% - 24px);
+    padding-top: 8px;
+  }
+
+  .hero-band {
+    min-height: 0;
+    padding: 0 0 8px;
+  }
+
+  .hero-band .eyebrow,
+  body[data-view="cover"] .hero-stats,
+  body[data-view="cover"] .compact-progress {
+    display: none;
+  }
+
+  h1 {
+    margin-bottom: 4px;
+    font-size: 1.7rem;
+  }
+
+  .hero-stats div {
+    min-height: 0;
+    padding: 6px 10px;
+  }
+
+  .hero-stats span {
+    font-size: 1.1rem;
+  }
+
+  .question-panel {
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  .cover-view {
+    padding: 0;
+  }
+
+  .cover-view h2,
+  .question-view h2,
+  .result-view h2 {
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+  }
+
+  .compact-progress {
+    margin-bottom: 8px;
+  }
+
+  .achievement-popup {
+    top: 10px;
+    bottom: auto;
+    left: auto;
+    width: min(320px, 50vw);
+    padding: 10px 14px;
+  }
+}
+
+/* 触屏没有悬停，避免点按后卡片停在抬起状态 */
+@media (hover: none) {
+  .option-card:hover,
+  .dimension-card:hover,
+  .badge-card:hover,
+  .latest-achievement-button:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
