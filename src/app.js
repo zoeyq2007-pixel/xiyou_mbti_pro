@@ -1,14 +1,13 @@
-import { achievementCatalog, questions } from "./quizData.js?v=20261219-2";
-import { answerQuestion, createInitialState, getResult } from "./quizEngine.js?v=20261219-2";
+import { achievementCatalog, questions } from "./quizData.js?v=20261219-3";
+import { answerQuestion, createInitialState, getResult } from "./quizEngine.js?v=20261219-3";
 
-document.body.dataset.appVersion = "20261219-2";
+document.body.dataset.appVersion = "20261219-3";
 
 const nodes = {
   coverView: document.querySelector("#cover-view"),
   questionView: document.querySelector("#question-view"),
   resultView: document.querySelector("#result-view"),
   startButton: document.querySelector("#start-button"),
-  startButtonTop: document.querySelector("#start-button-top"),
   resetButton: document.querySelector("#reset-button"),
   questionPanel: document.querySelector(".question-panel"),
   againButton: document.querySelector("#again-button"),
@@ -238,7 +237,6 @@ function renderCoverActions() {
   if (answered >= questions.length) label = "查看上次结果";
   else if (answered > 0) label = `继续测试（已答 ${answered} / ${questions.length}）`;
   nodes.startButton.textContent = label;
-  nodes.startButtonTop.textContent = label;
   nodes.resetButton.classList.toggle("hidden", answered === 0);
 }
 
@@ -519,7 +517,6 @@ function start() {
 }
 
 nodes.startButton.addEventListener("click", start);
-nodes.startButtonTop.addEventListener("click", start);
 nodes.resetButton.addEventListener("click", resetJourney);
 nodes.detailClose.addEventListener("click", closeAchievementDetail);
 nodes.achievementDetail.addEventListener("click", (event) => {
