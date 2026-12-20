@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>西游心法取经模拟器</title>
+    <link rel="stylesheet" href="./styles.css?v=20261219-1" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-band" aria-labelledby="app-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Westward Mind Method Simulator</p>
+          <h1 id="app-title">西游心法取经模拟器</h1>
+          <p class="subtitle">三十场原著危机，测你的取经心法、处世路数与妖怪成就。</p>
+        </div>
+        <div class="hero-stats method-stats" aria-label="心法累计数值">
+          <div><span id="method-ei">0 / 0</span><small>外势 / 内修</small></div>
+          <div><span id="method-sn">0 / 0</span><small>实境 / 玄悟</small></div>
+          <div><span id="method-tf">0 / 0</span><small>权断 / 义情</small></div>
+          <div><span id="method-jp">0 / 0</span><small>法度 / 变通</small></div>
+        </div>
+      </section>
+
+      <section class="sim-grid">
+        <section class="panel question-panel" aria-live="polite">
+          <div class="compact-progress">
+            <div class="progress-row"><span id="progress-label">第 1 / 30 难</span><strong id="progress-percent">0%</strong></div>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+          </div>
+
+          <div id="cover-view" class="cover-view">
+            <p class="chapter-kicker">入局之前</p>
+            <h2>云深处有经卷，也有心术。</h2>
+            <p>西行十四载，不只是斩妖除魔。山河关隘之间，一念慈悲可成佛，一念权谋可脱身；有人藏锋于笑，有人借势成局，也有人在香火、人情与天条里摸出自己的取经心法。</p>
+            <div class="cover-start">
+              <button class="primary-action" id="start-button-top" type="button">开始测试</button>
+              <button class="secondary-action hidden" id="reset-button" type="button">从头再来</button>
+            </div>
+            <div class="cover-points">
+              <span>云深处看本心</span>
+              <span>妖雾里辨权衡</span>
+              <span>经卷外见厚黑</span>
+            </div>
+            <div class="dimension-primer" aria-label="八维心法说明">
+              <button class="dimension-card" type="button" data-dimension="E">
+                <i class="dimension-art dimension-art-e" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>外势</strong><em>借众声为风，倚名分、人脉与场面开山辟路。</em><small>读西游之“势”，要看悟空上天入海请援，也看妖王排兵布洞；人物能否成局，常在一呼百应之间。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="I">
+                <i class="dimension-art dimension-art-i" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>内修</strong><em>收一念于心灯，独行时先问本心明不明。</em><small>此维观其心性：唐僧守戒，沙僧忍苦，镇元子闭观自持，皆是不随外声乱其方寸。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="S">
+                <i class="dimension-art dimension-art-s" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>实境</strong><em>脚踏尘土，先看粮草、证据、刀兵与眼前路。</em><small>八戒问饭，悟空验妖，沙僧守担，皆从实处落笔；不空谈功德，先问此刻可行不可行。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="N">
+                <i class="dimension-art dimension-art-n" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>玄悟</strong><em>隔妖雾观因果，于一声哭、一阵风里辨伏笔。</em><small>三打白骨精、红孩儿假啼、黄风怪起风，表象皆可惑人；玄悟看的是表象背后的来历与机关。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="T">
+                <i class="dimension-art dimension-art-t" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>权断</strong><em>临局敢断，知筹码轻重，必要时挥棒斩乱丝。</em><small>此维重决断：悟空识妖便打，灵山索礼便闹，遇腐烂规矩不只忍气，而要问公道在何处。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="F">
+                <i class="dimension-art dimension-art-f" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>义情</strong><em>以悲悯护人，不把承诺与亏欠轻抛路旁。</em><small>唐僧见难必救，白龙马危时救主，奎木狼因百花羞而软；人情义理，也是取经路上的一重劫数。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="J">
+                <i class="dimension-art dimension-art-j" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>法度</strong><em>守戒律名分，使散乱人心归于章程。</em><small>紧箍、通关文牒、师徒名分、天庭官阶，皆是法度之网；守得住章法，队伍才不至散作尘沙。</small></span>
+              </button>
+              <button class="dimension-card" type="button" data-dimension="P">
+                <i class="dimension-art dimension-art-p" aria-hidden="true"></i>
+                <span class="dimension-copy"><strong>变通</strong><em>随风转身，能于八十一难中另寻渡口。</em><small>悟空七十二变，八戒善找退路，观音甘露又能化敌为友；西行之路，常靠转圜处见生机。</small></span>
+              </button>
+            </div>
+            <button class="primary-action" id="start-button" type="button">开始测试</button>
+          </div>
+
+          <div id="question-view" class="question-view hidden">
+            <div class="question-topline">
+              <span id="scene-label">场景</span>
+              <span id="question-counter">1 / 30</span>
+            </div>
+            <h2 id="question-title"></h2>
+            <p id="question-prompt" class="question-prompt"></p>
+            <div id="option-list" class="option-list"></div>
+            <div class="question-nav">
+              <button class="secondary-action" id="prev-button" type="button">上一题</button>
+              <button class="secondary-action" id="next-button" type="button">下一题</button>
+            </div>
+          </div>
+
+          <div id="result-view" class="result-view hidden">
+            <p class="chapter-kicker">灵山封赏</p>
+            <div class="result-header">
+              <div class="result-portrait" id="result-portrait" aria-hidden="true"></div>
+              <div>
+                <span id="result-type" class="result-type">INTJ</span>
+                <h2 id="result-character"></h2>
+                <p id="result-title"></p>
+              </div>
+            </div>
+            <p id="result-summary" class="result-summary"></p>
+            <blockquote id="result-quote"></blockquote>
+            <div class="result-section story-analysis">
+              <h3>对应情节</h3>
+              <p id="result-plot"></p>
+              <h3>人物分析</h3>
+              <p id="result-analysis"></p>
+            </div>
+            <div class="result-section">
+              <h3>你的高频行为原型</h3>
+              <div id="dominant-roles" class="role-chips"></div>
+            </div>
+            <div class="result-section">
+              <h3>四维倾向</h3>
+              <div id="result-axes" class="result-axes"></div>
+            </div>
+            <div class="result-actions">
+              <button class="primary-action" id="again-button" type="button">再走一遍西天路</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel achievement-panel" aria-label="成就墙">
+          <div class="panel-heading">
+            <span>成就墙</span>
+            <strong id="badge-count">0</strong>
+          </div>
+          <div id="latest-achievement" class="latest-achievement">
+            <span>尚未解锁</span>
+            <p>第一枚徽章正在路上。</p>
+          </div>
+          <div id="achievement-list" class="achievement-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="achievement-popup" class="achievement-popup" role="status" aria-live="polite" aria-hidden="true">
+      <span>达成成就</span>
+      <strong id="popup-title"></strong>
+      <p id="popup-role"></p>
+    </div>
+    <div id="achievement-detail" class="achievement-detail hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="achievement-detail-card">
+        <button class="icon-button detail-close" id="detail-close" type="button" aria-label="关闭">×</button>
+        <div class="detail-art badge-art" id="detail-art" aria-hidden="true"></div>
+        <div class="detail-copy">
+          <span id="detail-scene"></span>
+          <h2 id="detail-title"></h2>
+          <p id="detail-role"></p>
+          <p id="detail-story"></p>
+          <p id="detail-note"></p>
+        </div>
+      </div>
+    </div>
+    <div id="dimension-detail" class="achievement-detail dimension-detail hidden" role="dialog" aria-modal="true" aria-labelledby="dimension-title">
+      <div class="achievement-detail-card dimension-detail-card">
+        <button class="icon-button detail-close" id="dimension-close" type="button" aria-label="关闭">×</button>
+        <div class="detail-art dimension-detail-art" id="dimension-art" aria-hidden="true"></div>
+        <div class="detail-copy dimension-detail-copy">
+          <span id="dimension-kicker"></span>
+          <h2 id="dimension-title"></h2>
+          <p id="dimension-summary"></p>
+          <p id="dimension-reading"></p>
+          <p id="dimension-homework"></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/app.js?v=20261219-1"></script>
+  </body>
+</html>
